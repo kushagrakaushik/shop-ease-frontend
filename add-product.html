@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Product - ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-bag-shopping"></i> ShopEase
+            </a>
+            
+            <nav class="sidebar-nav">
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                <a href="index.html">
+                    <i class="fa-solid fa-basket-shopping"></i> All Products
+                </a>
+                <a href="add-product.html" class="active">
+                    <i class="fa-solid fa-plus-circle"></i> Add Product
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </a>
+            </nav>
+            
+            <div class="promo-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3594/3594098.png" alt="Promo">
+                <h5>Big Savings</h5>
+                <p>On all orders above ₹999</p>
+                <button class="btn-promo">Shop Now &rarr;</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <h1 class="page-title">Add New Product</h1>
+            
+            <div class="form-card">
+                <div class="success-msg" id="success-msg">
+                    <i class="fa-solid fa-circle-check"></i> Product added successfully!
+                </div>
+                
+                <form id="add-product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Product Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter product name" required>
+                            <div class="error-msg" id="name-error">Product name is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" class="form-control" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Bags">Bags</option>
+                                <option value="Footwear">Footwear</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Accessories">Accessories</option>
+                            </select>
+                            <div class="error-msg" id="category-error">Category is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">Price (₹)</label>
+                            <input type="number" id="price" class="form-control" placeholder="Enter price" min="1" required>
+                            <div class="error-msg" id="price-error">Valid price is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Stock Quantity</label>
+                            <input type="number" id="stock" class="form-control" placeholder="Enter stock quantity">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="image">Image URL</label>
+                            <input type="url" id="image" class="form-control" placeholder="Enter image URL">
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" class="form-control" placeholder="Enter product description"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-area">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Upload Product Image</p>
+                        <span style="font-size: 0.8rem; color: #6b7280;">Drag & drop an image here or click to browse</span>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        Add Product <i class="fa-solid fa-circle-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="add-product.js"></script>
+</body>
+</html>

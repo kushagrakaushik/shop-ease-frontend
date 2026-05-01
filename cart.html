@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+        .cart-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--nav-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            gap: 1.5rem;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--nav-bg);
+            margin-bottom: 0.25rem;
+        }
+        .item-category {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .item-price {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--nav-bg);
+        }
+        .btn-remove {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+        .btn-remove:hover {
+            color: #b91c1c;
+        }
+        .cart-summary {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--border);
+            text-align: right;
+        }
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .btn-checkout {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-checkout:hover {
+            background: var(--primary-hover);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-light);
+        }
+        .empty-cart i {
+            font-size: 4rem;
+            color: #e5e7eb;
+            margin-bottom: 1rem;
+        }
+        .btn-shop {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--nav-bg);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-bag-shopping"></i> ShopEase
+            </a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for products...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="add-product.html">Add Product</a>
+            <a href="#">About</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" style="color: white; text-decoration: none;">
+                <div class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </a>
+            <a href="profile.html" class="profile-icon" style="color: white; text-decoration: none;">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div class="home-container">
+        <div class="cart-container">
+            <div class="cart-header">
+                Your Shopping Cart
+                <button class="btn-remove" style="font-size: 0.9rem;" onclick="clearCart()">Clear All</button>
+            </div>
+            
+            <div id="cartItemsContainer">
+                <!-- Cart items will be injected here -->
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="total-price">Total: ₹<span id="totalAmount">0</span></div>
+                <button class="btn-checkout" onclick="alert('Proceeding to checkout!')">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+            
+            // Redirect search to home
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+        });
+
+        function updateBadge() {
+            const items = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.innerText = items.length;
+        }
+
+        function renderCart() {
+            const items = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            const container = document.getElementById('cartItemsContainer');
+            const summary = document.getElementById('cartSummary');
+            
+            updateBadge();
+            
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Looks like you haven't added any products yet.</p>
+                        <a href="index.html" class="btn-shop">Start Shopping</a>
+                    </div>
+                `;
+                summary.style.display = 'none';
+                return;
+            }
+            
+            let total = 0;
+            container.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="item-image" onerror="this.src='https://via.placeholder.com/100'">
+                    <div class="item-details">
+                        <div class="item-title">${item.name}</div>
+                        <div class="item-category">${item.category}</div>
+                    </div>
+                    <div class="item-price">₹${item.price.toLocaleString('en-IN')}</div>
+                    <button class="btn-remove" onclick="removeItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('totalAmount').innerText = total.toLocaleString('en-IN');
+            summary.style.display = 'block';
+        }
+
+        function removeItem(index) {
+            const items = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            items.splice(index, 1);
+            localStorage.setItem('cartItems', JSON.stringify(items));
+            renderCart();
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                localStorage.setItem('cartItems', '[]');
+                renderCart();
+            }
+        }
+    </script>
+</body>
+</html>
